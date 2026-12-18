@@ -13,6 +13,9 @@ dependencies = [
     "python-dotenv>=1.0,<2",
     "entsoe-py",
     "pandas",
+    "azure-eventhub",
+    "azure-identity",
+    "azure-functions",
 ]
 
 [project.optional-dependencies]

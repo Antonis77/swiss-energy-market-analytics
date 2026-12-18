@@ -17,3 +17,9 @@ class MeasurementEvent:
     resolution_minutes: int
     value_mw: float
     ingested_at_utc: datetime
+
+
+@dataclass
+class IngestionResult:
+    events: list[MeasurementEvent]
+    errors: dict[str, str]

@@ -30,3 +30,15 @@ logs/
 .coverage
 coverage.xml
 htmlcov/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+
+local.settings.json

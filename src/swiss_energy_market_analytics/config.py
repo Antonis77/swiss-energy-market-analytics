@@ -12,3 +12,8 @@ ENTSOE_BASE_URL = os.getenv(
 
 if not ENTSOE_API_TOKEN:
     raise ValueError("ENTSOE_API_TOKEN is not configured")
+
+EVENTHUB_NAMESPACE = os.getenv("EVENTHUB_NAMESPACE")
+EVENTHUB_NAME = os.getenv("EVENTHUB_NAME")
+
+APP_ENVIRONMENT = os.getenv("APP_ENVIRONMENT", "local")
