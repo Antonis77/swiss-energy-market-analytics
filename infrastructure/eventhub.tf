@@ -20,3 +20,14 @@ resource "azurerm_eventhub" "measurements" {
 }
 
 data "azurerm_client_config" "current" {}
+
+resource "azurerm_eventhub_authorization_rule" "databricks_consumer" {
+  name                = "databricks-listen"
+  namespace_name      = azurerm_eventhub_namespace.energy.name
+  eventhub_name       = azurerm_eventhub.measurements.name
+  resource_group_name = azurerm_resource_group.energy.name
+
+  listen = true
+  send   = false
+  manage = false
+}
