@@ -6,8 +6,14 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
+
+    databricks = {
+      source  = "databricks/databricks"
+      version = "~> 1.0"
+    }
   }
 }
+
 
 provider "azurerm" {
   features {}
@@ -15,4 +21,10 @@ provider "azurerm" {
   subscription_id = var.subscription_id
 
   resource_provider_registrations = "none"
+}
+
+provider "databricks" {
+  host                        = "https://${azurerm_databricks_workspace.energy.workspace_url}"
+  azure_workspace_resource_id = azurerm_databricks_workspace.energy.id
+  auth_type                   = "azure-cli"
 }
