@@ -21,3 +21,9 @@ resource "azurerm_role_assignment" "databricks_storage_contributor" {
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = azurerm_databricks_access_connector.energy.identity[0].principal_id
 }
+
+resource "azurerm_role_assignment" "function_bronze_contributor" {
+  scope                = "${azurerm_storage_account.energy.id}/blobServices/default/containers/${azurerm_storage_data_lake_gen2_filesystem.bronze.name}"
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = azurerm_function_app_flex_consumption.ingestion.identity[0].principal_id
+}

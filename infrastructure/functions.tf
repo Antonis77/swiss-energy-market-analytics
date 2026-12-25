@@ -33,6 +33,7 @@ resource "azurerm_service_plan" "functions" {
 
 
 resource "azurerm_function_app_flex_consumption" "ingestion" {
+
   name                = "func-swiss-energy-dev"
   resource_group_name = azurerm_resource_group.energy.name
   location            = azurerm_resource_group.energy.location
@@ -57,15 +58,22 @@ resource "azurerm_function_app_flex_consumption" "ingestion" {
     type = "SystemAssigned"
   }
 
-  site_config {}
+  site_config {
+    application_insights_connection_string = azurerm_application_insights.energy.connection_string
+
+    cors {
+      allowed_origins = ["https://portal.azure.com"]
+    }
+  }
 
   tags = local.common_tags
 
   app_settings = {
-    APP_ENVIRONMENT    = "azure"
-    ENTSOE_BASE_URL    = "https://web-api.tp.entsoe.eu/api"
-    EVENTHUB_NAMESPACE = "${azurerm_eventhub_namespace.energy.name}.servicebus.windows.net"
-    EVENTHUB_NAME      = azurerm_eventhub.measurements.name
+    APP_ENVIRONMENT        = "azure"
+    ENTSOE_BASE_URL        = "https://web-api.tp.entsoe.eu/api"
+    EVENTHUB_NAMESPACE     = "${azurerm_eventhub_namespace.energy.name}.servicebus.windows.net"
+    EVENTHUB_NAME          = azurerm_eventhub.measurements.name
+    ENERGY_STORAGE_ACCOUNT = azurerm_storage_account.energy.name
   }
 
   lifecycle {
