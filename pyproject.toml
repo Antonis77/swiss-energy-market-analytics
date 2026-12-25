@@ -16,12 +16,24 @@ dependencies = [
     "azure-eventhub",
     "azure-identity",
     "azure-functions",
+    "azure-storage-blob",
+    "ecmwf-opendata",
 ]
+
 
 [project.optional-dependencies]
 dev = [
     "pytest",
     "pytest-cov",
+]
+
+meteo = [
+    "numpy",
+    "xarray",
+    "cfgrib",
+    "eccodes",
+    "netCDF4",
+    "scipy",
 ]
 
 [tool.pytest.ini_options]

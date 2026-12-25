@@ -1,6 +1,6 @@
 .git/
 .github/
-.venv/
+.venv/**/*
 .vscode/
 .pytest_cache/
 .ruff_cache/
@@ -16,6 +16,9 @@ logs/
 secrets/
 tests/
 scripts/
+Databricks/
+PowerBI/
+.python_packages/
 
 build/
 dist/
